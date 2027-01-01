@@ -8,36 +8,46 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Zikir Sholat">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#EDF5F0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#050A08" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3ECDD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1812" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tahlil dan Maulid</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: emerald-and-gold prayer book. Home = two kitab covers; reader = one long scroll of numbered bahagian, Arabic page above its Malay translation. */
 :root{
-  --bg:#EDF5F0;--panel:rgba(255,255,255,.82);--sheetbg:#F4FAF6;--ink:#0B2018;--text:#0B2018;--muted:#58736A;
-  --emerald:#0B7A55;--emerald-deep:#075238;--gold:#0B7A55;--gold-soft:#0B7A55;--accent-ink:#FFFFFF;--line:rgba(10,60,40,.11);
-  --shadow:rgba(20,70,50,.12) 0 8px 28px;
-  --glow1:#A9E4C6;--glow2:#CBEFDB;--glow3:#B7E9D0;--glow-op:.85;
-  --display:"Outfit","Inter",system-ui,sans-serif;
-  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --ui:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --fs:19px;--afs:32px;color-scheme:light;
+  --bg:#F3ECDD; --pa:rgba(255,252,246,.92); --pb:rgba(255,250,241,.78); --panel:rgba(150,120,60,.07); --panel2:rgba(150,120,60,.11); --line:rgba(168,137,74,.24);
+  --fg:#26382E; --muted:#7B7E69; --emerald:#3F6D57; --accent-ink:#FBF6EA; --accent-soft:rgba(63,109,87,.12); --accent-glow:rgba(63,109,87,.28); --gold:#B8924A;
+  --track:rgba(150,120,60,.14); --ring:rgba(150,120,60,.32); --hl:rgba(255,255,255,.9); --shadow:rgba(120,90,40,.14);
+  --navbg:rgba(255,252,246,.94); --navshadow:rgba(120,90,40,.2); --toastbg:rgba(255,252,246,.97);
+  --glow1:#EBD7A8; --glow2:#D8E6D2; --glow3:#F0E0BA; --glow-op:.75; --zg1:rgba(214,190,130,.45); --zg2:rgba(176,208,184,.5); --danger:#B0422F;
+  color-scheme:light;
+  --panel:rgba(255,252,246,.92); --sheetbg:#FBF6EA; --ink:#26382E; --text:#26382E; --emerald-deep:#2F5A47; --gold-soft:#B8924A;
+  --shadow:rgba(120,90,40,.14) 0 8px 28px;
+  --display:"Cormorant Garamond","Lora",Georgia,serif; --body:"Lora",Georgia,serif; --ui:"Lora",Georgia,serif;
+  --fs:19px;--afs:32px;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#050A08;--panel:rgba(255,255,255,.065);--sheetbg:#0E1A15;--ink:#E9F4EE;--text:#E9F4EE;--muted:#84A092;
-    --emerald:#7BEFB2;--emerald-deep:#15523A;--gold:#7BEFB2;--gold-soft:#7BEFB2;--accent-ink:#03160C;--line:rgba(255,255,255,.085);
-    --shadow:rgba(0,0,0,.28) 0 8px 28px;--glow1:#1D6B49;--glow2:#15523A;--glow3:#0F4533;--glow-op:.55;color-scheme:dark;
+  --bg:#0B1812; --pa:rgba(255,255,255,.06); --pb:rgba(255,255,255,.025); --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.075); --line:rgba(214,186,120,.2);
+  --fg:#F1EBDB; --muted:#A3AD9B; --emerald:#D8BC7B; --accent-ink:#1B2A20; --accent-soft:rgba(216,188,123,.14); --accent-glow:rgba(216,188,123,.25); --gold:#D8BC7B;
+  --track:rgba(255,255,255,.1); --ring:rgba(216,188,123,.3); --hl:rgba(255,255,255,.06); --shadow:rgba(0,0,0,.3);
+  --navbg:rgba(17,34,26,.88); --navshadow:rgba(0,0,0,.5); --toastbg:rgba(22,40,31,.95);
+  --glow1:#2F5A47; --glow2:#24473A; --glow3:#1E3D31; --glow-op:.6; --zg1:rgba(47,90,71,.55); --zg2:rgba(30,61,49,.5); --danger:#FF9D8F;
+  color-scheme:dark;
+    --panel:rgba(255,255,255,.06); --sheetbg:#12241B; --ink:#F1EBDB; --text:#F1EBDB; --emerald-deep:#24473A; --gold-soft:#D8BC7B; --shadow:rgba(0,0,0,.3) 0 8px 28px;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#050A08;--panel:rgba(255,255,255,.065);--sheetbg:#0E1A15;--ink:#E9F4EE;--text:#E9F4EE;--muted:#84A092;
-  --emerald:#7BEFB2;--emerald-deep:#15523A;--gold:#7BEFB2;--gold-soft:#7BEFB2;--accent-ink:#03160C;--line:rgba(255,255,255,.085);
-  --shadow:rgba(0,0,0,.28) 0 8px 28px;--glow1:#1D6B49;--glow2:#15523A;--glow3:#0F4533;--glow-op:.55;color-scheme:dark;
+  --bg:#0B1812; --pa:rgba(255,255,255,.06); --pb:rgba(255,255,255,.025); --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.075); --line:rgba(214,186,120,.2);
+  --fg:#F1EBDB; --muted:#A3AD9B; --emerald:#D8BC7B; --accent-ink:#1B2A20; --accent-soft:rgba(216,188,123,.14); --accent-glow:rgba(216,188,123,.25); --gold:#D8BC7B;
+  --track:rgba(255,255,255,.1); --ring:rgba(216,188,123,.3); --hl:rgba(255,255,255,.06); --shadow:rgba(0,0,0,.3);
+  --navbg:rgba(17,34,26,.88); --navshadow:rgba(0,0,0,.5); --toastbg:rgba(22,40,31,.95);
+  --glow1:#2F5A47; --glow2:#24473A; --glow3:#1E3D31; --glow-op:.6; --zg1:rgba(47,90,71,.55); --zg2:rgba(30,61,49,.5); --danger:#FF9D8F;
+  color-scheme:dark;
+  --panel:rgba(255,255,255,.06); --sheetbg:#12241B; --ink:#F1EBDB; --text:#F1EBDB; --emerald-deep:#24473A; --gold-soft:#D8BC7B; --shadow:rgba(0,0,0,.3) 0 8px 28px;
 }
 #glow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
 #glow i{position:absolute;border-radius:50%;filter:blur(70px);opacity:var(--glow-op)}
