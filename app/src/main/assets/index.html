@@ -8,42 +8,43 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Zikir Sholat">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#EDF5F0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#050A08" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3ECDD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1812" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Zikir Sholat</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Lora:wght@400;500;600&display=swap">
 <style>
 /* Layout: satu kolom seluler. Panel kaca gelap berlatar cahaya hijau, navigasi mengambang dengan pil mint yang meluncur, perpindahan halaman berkabur. */
 :root{
-  --bg:#EDF5F0; --pa:rgba(255,255,255,.82); --pb:rgba(255,255,255,.5); --panel:rgba(10,60,40,.045); --panel2:rgba(10,60,40,.07); --line:rgba(10,60,40,.11);
-  --fg:#0B2018; --muted:#58736A; --accent:#0B7A55; --accent-ink:#FFFFFF; --accent-soft:rgba(11,122,85,.12); --accent-glow:rgba(11,122,85,.28);
-  --track:rgba(10,60,40,.1); --ring:rgba(10,60,40,.22); --hl:rgba(255,255,255,.9); --shadow:rgba(20,70,50,.12);
-  --navbg:rgba(255,255,255,.78); --navshadow:rgba(20,70,50,.18); --toastbg:rgba(255,255,255,.96);
-  --glow1:#A9E4C6; --glow2:#CBEFDB; --glow3:#B7E9D0; --glow-op:.85; --zg1:rgba(150,225,190,.55); --zg2:rgba(185,235,208,.6); --danger:#C23B2B;
+  --bg:#F3ECDD; --pa:rgba(255,252,246,.92); --pb:rgba(255,250,241,.78); --panel:rgba(150,120,60,.07); --panel2:rgba(150,120,60,.11); --line:rgba(168,137,74,.24);
+  --fg:#26382E; --muted:#7B7E69; --accent:#3F6D57; --accent-ink:#FBF6EA; --accent-soft:rgba(63,109,87,.12); --accent-glow:rgba(63,109,87,.28); --gold:#B8924A;
+  --track:rgba(150,120,60,.14); --ring:rgba(150,120,60,.32); --hl:rgba(255,255,255,.9); --shadow:rgba(120,90,40,.14);
+  --navbg:rgba(255,252,246,.94); --navshadow:rgba(120,90,40,.2); --toastbg:rgba(255,252,246,.97);
+  --glow1:#EBD7A8; --glow2:#D8E6D2; --glow3:#F0E0BA; --glow-op:.75; --zg1:rgba(214,190,130,.45); --zg2:rgba(176,208,184,.5); --danger:#B0422F;
   color-scheme:light;
-  --font-display:"Outfit","Inter",system-ui,sans-serif;
-  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-title:"Cormorant Garamond","Lora",Georgia,serif;
+  --font-display:"Lora",Georgia,serif;
+  --font-body:"Lora",Georgia,serif;
   --font-ar:"Amiri","Noto Naskh Arabic",serif;
   --ease:cubic-bezier(.3,.8,.2,1);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#050A08; --pa:rgba(255,255,255,.065); --pb:rgba(255,255,255,.025); --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.075); --line:rgba(255,255,255,.085);
-  --fg:#E9F4EE; --muted:#84A092; --accent:#7BEFB2; --accent-ink:#03160C; --accent-soft:rgba(123,239,178,.14); --accent-glow:rgba(123,239,178,.25);
-  --track:rgba(255,255,255,.1); --ring:rgba(255,255,255,.18); --hl:rgba(255,255,255,.06); --shadow:rgba(0,0,0,.28);
-  --navbg:rgba(14,26,21,.72); --navshadow:rgba(0,0,0,.5); --toastbg:rgba(20,36,29,.92);
-  --glow1:#1D6B49; --glow2:#15523A; --glow3:#0F4533; --glow-op:.55; --zg1:rgba(29,107,73,.5); --zg2:rgba(15,69,51,.5); --danger:#FF9D8F;
+  --bg:#0B1812; --pa:rgba(255,255,255,.06); --pb:rgba(255,255,255,.025); --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.075); --line:rgba(214,186,120,.2);
+  --fg:#F1EBDB; --muted:#A3AD9B; --accent:#D8BC7B; --accent-ink:#1B2A20; --accent-soft:rgba(216,188,123,.14); --accent-glow:rgba(216,188,123,.25); --gold:#D8BC7B;
+  --track:rgba(255,255,255,.1); --ring:rgba(216,188,123,.3); --hl:rgba(255,255,255,.06); --shadow:rgba(0,0,0,.3);
+  --navbg:rgba(17,34,26,.88); --navshadow:rgba(0,0,0,.5); --toastbg:rgba(22,40,31,.95);
+  --glow1:#2F5A47; --glow2:#24473A; --glow3:#1E3D31; --glow-op:.6; --zg1:rgba(47,90,71,.55); --zg2:rgba(30,61,49,.5); --danger:#FF9D8F;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --bg:#050A08; --pa:rgba(255,255,255,.065); --pb:rgba(255,255,255,.025); --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.075); --line:rgba(255,255,255,.085);
-  --fg:#E9F4EE; --muted:#84A092; --accent:#7BEFB2; --accent-ink:#03160C; --accent-soft:rgba(123,239,178,.14); --accent-glow:rgba(123,239,178,.25);
-  --track:rgba(255,255,255,.1); --ring:rgba(255,255,255,.18); --hl:rgba(255,255,255,.06); --shadow:rgba(0,0,0,.28);
-  --navbg:rgba(14,26,21,.72); --navshadow:rgba(0,0,0,.5); --toastbg:rgba(20,36,29,.92);
-  --glow1:#1D6B49; --glow2:#15523A; --glow3:#0F4533; --glow-op:.55; --zg1:rgba(29,107,73,.5); --zg2:rgba(15,69,51,.5); --danger:#FF9D8F;
+  --bg:#0B1812; --pa:rgba(255,255,255,.06); --pb:rgba(255,255,255,.025); --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.075); --line:rgba(214,186,120,.2);
+  --fg:#F1EBDB; --muted:#A3AD9B; --accent:#D8BC7B; --accent-ink:#1B2A20; --accent-soft:rgba(216,188,123,.14); --accent-glow:rgba(216,188,123,.25); --gold:#D8BC7B;
+  --track:rgba(255,255,255,.1); --ring:rgba(216,188,123,.3); --hl:rgba(255,255,255,.06); --shadow:rgba(0,0,0,.3);
+  --navbg:rgba(17,34,26,.88); --navshadow:rgba(0,0,0,.5); --toastbg:rgba(22,40,31,.95);
+  --glow1:#2F5A47; --glow2:#24473A; --glow3:#1E3D31; --glow-op:.6; --zg1:rgba(47,90,71,.55); --zg2:rgba(30,61,49,.5); --danger:#FF9D8F;
   color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -72,16 +73,16 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 /* Kepala */
 .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:calc(26px + env(safe-area-inset-top,0px)*0) 2px 20px}
 .hd small{color:var(--muted);font-size:13px}
-.hd h1{font:300 clamp(30px,9vw,38px)/1.1 var(--font-display);letter-spacing:-.02em;margin:6px 0 6px}
+.hd h1{font:600 clamp(34px,10vw,44px)/1.05 var(--font-title);letter-spacing:0;margin:6px 0 6px}
 .hd h1 b{font-weight:500}
 .hd p{margin:0;color:var(--muted);font-size:14px}
 .logo{width:48px;height:48px;border-radius:16px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:400 26px/1 var(--font-ar);flex:none;box-shadow:0 8px 30px var(--accent-glow)}
-h2.t{font:400 13px/1 var(--font-body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:26px 4px 12px}
+h2.t{font:600 13px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:26px 4px 12px}
 
 /* Beranda */
 .lab{font-size:12.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .big{display:flex;align-items:baseline;gap:12px;margin:8px 0 18px}
-.big b{font:500 40px/1 var(--font-display);letter-spacing:-.02em}
+.big b{font:600 46px/1 var(--font-title)}
 .big .ar{font-size:30px;color:var(--accent)}
 .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:18px}
 .chips button{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:11px 0 10px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:12px;font-weight:500;color:var(--muted);min-width:0;transition:background .25s,color .25s,border-color .25s}
@@ -91,7 +92,7 @@ h2.t{font:400 13px/1 var(--font-body);letter-spacing:.09em;text-transform:upperc
 .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:54px;border-radius:16px;background:var(--accent);color:var(--accent-ink);font:500 16px var(--font-display);letter-spacing:.01em;box-shadow:0 10px 34px var(--accent-glow);transition:transform .15s}
 .btn:active{transform:scale(.985)}
 .btn.ghost{background:var(--panel2);color:var(--fg);box-shadow:none;border:1px solid var(--line);min-height:48px;width:auto;padding:0 20px}
-.stat .v{font:300 36px/1 var(--font-display);letter-spacing:-.02em;margin:10px 0 4px}
+.stat .v{font:600 40px/1 var(--font-title);margin:10px 0 4px}
 .stat .v span{font-size:15px;color:var(--muted);margin-left:4px;font-weight:400}
 .meter{height:4px;border-radius:9px;background:var(--track);margin-top:12px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .8s var(--ease)}
