@@ -371,7 +371,7 @@ input[type=range]{width:100%;accent-color:var(--emerald)}
     try{ if(window.AndroidBridge&&AndroidBridge.vibrate)AndroidBridge.vibrate(JSON.stringify(Array.isArray(p)?p:[p])); else if(navigator.vibrate)navigator.vibrate(p); }catch(e){}
   }
   /* cegah teks terblok (biru) saat mengetuk cepat */
-  ['pointerdown','mousedown','touchstart','dblclick','contextmenu'].forEach(function(ev){document.querySelector('.dock').addEventListener(ev,function(e){if(e.cancelable)e.preventDefault()},{passive:false})});
+  ['mousedown','dblclick','contextmenu'].forEach(function(ev){document.querySelector('.dock').addEventListener(ev,function(e){if(e.cancelable)e.preventDefault()},{passive:false})});
   document.addEventListener('selectionchange',function(){var a=document.activeElement;if(a&&a.closest&&a.closest('.dock')){var g=window.getSelection();if(g&&g.rangeCount)g.removeAllRanges()}});
   function drawTas(){
     $('#cnt').textContent=count; $('#tgtTxt').textContent=S.tgt?'dari '+S.tgt:'';
