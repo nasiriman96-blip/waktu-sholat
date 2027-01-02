@@ -194,7 +194,7 @@ public class MainActivity extends Activity {
             runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
-                    int c = dark ? 0xFF0B1812 : 0xFFF3ECDD;
+                    int c = dark ? 0xFF0E2A2A : 0xFFE8F0ED;
                     getWindow().setStatusBarColor(c);
                     getWindow().setNavigationBarColor(c);
                     int flags = dark ? 0 : (View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
