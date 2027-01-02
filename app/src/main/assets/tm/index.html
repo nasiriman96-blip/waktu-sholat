@@ -184,6 +184,8 @@ input[type=range]{width:100%;accent-color:var(--emerald)}
   .read{padding-left:18px;padding-right:18px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+*{-webkit-tap-highlight-color:transparent}
+.dock,.dock *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;outline:none}
 .dock{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;justify-content:center;align-items:center;gap:18px;pointer-events:none}
 .dock>*{pointer-events:auto}
 .dtap{width:76px;height:76px;border-radius:50%;border:0;background:var(--emerald);color:var(--accent-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 28px var(--accent-glow);transition:transform .12s}
@@ -368,6 +370,9 @@ input[type=range]{width:100%;accent-color:var(--emerald)}
     if(appS().vibrate===false)return;
     try{ if(window.AndroidBridge&&AndroidBridge.vibrate)AndroidBridge.vibrate(JSON.stringify(Array.isArray(p)?p:[p])); else if(navigator.vibrate)navigator.vibrate(p); }catch(e){}
   }
+  /* cegah teks terblok (biru) saat mengetuk cepat */
+  ['pointerdown','mousedown','touchstart','dblclick','contextmenu'].forEach(function(ev){document.querySelector('.dock').addEventListener(ev,function(e){if(e.cancelable)e.preventDefault()},{passive:false})});
+  document.addEventListener('selectionchange',function(){var a=document.activeElement;if(a&&a.closest&&a.closest('.dock')){var g=window.getSelection();if(g&&g.rangeCount)g.removeAllRanges()}});
   function drawTas(){
     $('#cnt').textContent=count; $('#tgtTxt').textContent=S.tgt?'dari '+S.tgt:'';
     $('#tgtLbl').textContent=S.tgt?S.tgt+'×':'∞';
