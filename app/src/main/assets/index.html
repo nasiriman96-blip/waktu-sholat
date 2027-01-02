@@ -213,13 +213,43 @@ nav{left:0;right:0;width:100%;transform:none;bottom:0;max-width:none}
 .zfoot{display:flex;gap:10px;padding:12px 0 calc(16px + env(safe-area-inset-bottom,0px))}
 .zfoot .btn{flex:1}
 @media (prefers-reduced-motion:reduce){#glow i{animation:none}.rise{animation:none}#pill{transition-duration:.01s}}
+/* ===== Liquid glass ===== */
+:root{--pa:rgba(255,255,255,.6);--pb:rgba(255,255,255,.26);--gb:rgba(255,255,255,.78);--gh:rgba(255,255,255,.95);--gc:rgba(255,255,255,.42);--gt:rgba(255,255,255,.55);
+  --glow1:#F0C26C;--glow2:#6FC3A0;--glow3:#A6D8C8;--glow-op:.95;--navbg:rgba(255,255,255,.5);--toastbg:rgba(255,255,255,.7)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pa:rgba(255,255,255,.16);--pb:rgba(255,255,255,.05);--gb:rgba(255,255,255,.24);--gh:rgba(255,255,255,.4);--gc:rgba(255,255,255,.12);--gt:rgba(255,255,255,.2);
+  --glow1:#2E9874;--glow2:#A8843F;--glow3:#1F7A70;--glow-op:.85;--navbg:rgba(30,52,42,.5);--toastbg:rgba(30,52,42,.7)}}
+:root[data-theme="dark"]{--pa:rgba(255,255,255,.16);--pb:rgba(255,255,255,.05);--gb:rgba(255,255,255,.24);--gh:rgba(255,255,255,.4);--gc:rgba(255,255,255,.12);--gt:rgba(255,255,255,.2);
+  --glow1:#2E9874;--glow2:#A8843F;--glow3:#1F7A70;--glow-op:.85;--navbg:rgba(30,52,42,.5);--toastbg:rgba(30,52,42,.7)}
+#glow i{filter:blur(56px)}
+.panel{position:relative;border:1px solid var(--gb);backdrop-filter:blur(26px) saturate(1.9) brightness(1.04);-webkit-backdrop-filter:blur(26px) saturate(1.9) brightness(1.04);
+  box-shadow:inset 0 1.5px 1px var(--gh),inset 0 -1px 1px rgba(255,255,255,.12),0 14px 36px var(--shadow)}
+.panel::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.55) 0,rgba(255,255,255,.12) 28%,transparent 52%);opacity:.5}
+.hero2{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23E3C98A' stroke-width='.8' opacity='.22'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(120% 90% at 85% 0%,rgba(227,201,138,.3),transparent 60%),linear-gradient(165deg,rgba(74,132,104,.78),rgba(39,84,64,.72));border-color:rgba(255,255,255,.4)}
+.chips button,.seg,.sel,.btn2,.ib,.zside,.zq,.btn.ghost{background:var(--gc);border:1px solid var(--gb);backdrop-filter:blur(18px) saturate(1.7);-webkit-backdrop-filter:blur(18px) saturate(1.7);box-shadow:inset 0 1px 1px var(--gh)}
+.seg{padding:3px}.seg button.on{box-shadow:0 4px 14px var(--accent-glow),inset 0 1px 1px rgba(255,255,255,.4)}
+.hero2 .chips button{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4)}
+.hero2 .chips button.on{background:rgba(227,201,138,.3);border-color:#E3C98A}
+.btn{box-shadow:0 10px 30px var(--accent-glow),inset 0 1.5px 1px rgba(255,255,255,.45)}
+#toast{background:var(--toastbg);border-color:var(--gb);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);box-shadow:inset 0 1px 1px var(--gh),0 10px 30px var(--shadow)}
+/* Navigasi seperti Apple Music: kapsul kaca mengambang + tombol bulat terpisah */
+nav{left:0;right:0;width:100%;max-width:none;transform:none;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;align-items:center;gap:10px;padding:0 max(14px,env(safe-area-inset-left,0px))}
+#navin{flex:1;max-width:390px;margin:0;height:64px;padding:5px;border-radius:99px;border:1px solid var(--gb);background:var(--navbg);
+  backdrop-filter:blur(30px) saturate(2) brightness(1.05);-webkit-backdrop-filter:blur(30px) saturate(2) brightness(1.05);
+  box-shadow:inset 0 1.5px 1px var(--gh),inset 0 -1px 1px rgba(255,255,255,.12),0 16px 40px var(--navshadow)}
+#pill{top:5px;bottom:5px;border-radius:99px;background:var(--gt);border:1px solid var(--gb);box-shadow:inset 0 1.5px 1px var(--gh),0 4px 14px var(--shadow)}
+#navin button{flex-direction:column;gap:2px;min-height:0;height:100%;font-size:10.5px;font-weight:500;letter-spacing:.02em;border-radius:99px}
+#navin button.on{color:var(--accent)}
+#navgo{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;color:var(--accent);border:1px solid var(--gb);background:var(--navbg);
+  backdrop-filter:blur(30px) saturate(2) brightness(1.05);-webkit-backdrop-filter:blur(30px) saturate(2) brightness(1.05);
+  box-shadow:inset 0 1.5px 1px var(--gh),inset 0 -1px 1px rgba(255,255,255,.12),0 16px 40px var(--navshadow);transition:transform .15s}
+#navgo:active{transform:scale(.92)}
 </style>
 </head>
 <body>
 
 <div id="glow" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="app"><main id="view"></main></div>
-<nav aria-label="Navigasi utama"><div id="navin"><div id="pill"></div></div></nav>
+<nav aria-label="Navigasi utama"><div id="navin"><div id="pill"></div></div><button id="navgo" data-act="zstart" data-s="0" aria-label="Mulai zikir"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button></nav>
 <div id="zov" role="dialog" aria-modal="true" aria-label="Sesi zikir"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
