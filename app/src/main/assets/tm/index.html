@@ -184,6 +184,14 @@ input[type=range]{width:100%;accent-color:var(--emerald)}
   .read{padding-left:18px;padding-right:18px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.dock{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;justify-content:center;align-items:center;gap:18px;pointer-events:none}
+.dock>*{pointer-events:auto}
+.dtap{width:76px;height:76px;border-radius:50%;border:0;background:var(--emerald);color:var(--accent-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 28px var(--accent-glow);transition:transform .12s}
+.dtap:active{transform:scale(.93)}
+.dtap b{font:700 27px/1 var(--display);font-variant-numeric:tabular-nums}
+.dtap small{font-size:11px;opacity:.85;margin-top:2px}
+.dk{width:46px;height:46px;border-radius:50%;background:var(--sheetbg);border:1px solid var(--line);color:var(--text);display:grid;place-items:center;font-size:12.5px;font-weight:600;box-shadow:var(--shadow)}
+.dk:active{transform:scale(.93)}
 </style>
 </head>
 <body>
@@ -194,12 +202,15 @@ input[type=range]{width:100%;accent-color:var(--emerald)}
     <div class="bar-in">
       <button class="ib" id="back" type="button" aria-label="Kembali ke beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <div class="ttl"><b id="rTitle"></b><small id="rSub"></small></div>
-      <button class="ib" id="bToc" type="button" aria-label="Daftar isi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
-      <button class="ib" id="bTas" type="button" aria-label="Penghitung zikir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg></button>
     </div>
     <div class="prog"><i id="progI"></i></div>
   </header>
   <main class="read" id="read"></main>
+  <div class="dock">
+    <button class="dk" id="reset" type="button" aria-label="Ulangi dari nol"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4.5v4h4"/></svg></button>
+    <button class="dtap" id="tap" type="button" aria-label="Hitung satu"><b id="cnt">0</b><small id="tgtTxt"></small></button>
+    <button class="dk" id="tgtBtn" type="button" aria-label="Ganti target hitungan"><span id="tgtLbl"></span></button>
+  </div>
 </section>
 
 <div class="scrim" id="scrim"></div>
@@ -208,16 +219,7 @@ input[type=range]{width:100%;accent-color:var(--emerald)}
   <div class="grab"></div><h3>Daftar isi</h3><nav class="toc" id="tocList"></nav>
 </aside>
 
-<aside class="sheet" id="shTas" aria-label="Penghitung zikir" aria-hidden="true">
-  <div class="grab"></div><h3>Penghitung zikir</h3>
-  <div class="tasbih">
-    <div class="count" aria-live="polite"><span id="cnt">0</span><small id="tgtTxt"></small></div>
-    <button class="tap" id="tap" type="button">Ketuk untuk menghitung</button>
-    <div class="done" id="done"></div>
-    <div class="chips" id="chips" role="group" aria-label="Target hitungan"></div>
-    <button class="reset" id="reset" type="button">Ulangi dari nol</button>
-  </div>
-</aside>
+
 
 <script src="data.js"></script>
 <script>
@@ -345,8 +347,6 @@ input[type=range]{width:100%;accent-color:var(--emerald)}
     $('#scrim').classList.remove('on');
   }
   $('#scrim').addEventListener('click',close);
-  $('#bToc').addEventListener('click',function(){sheet('#shToc')});
-    $('#bTas').addEventListener('click',function(){sheet('#shTas')});
   $('#back').addEventListener('click',toApp);
   window.__back=function(){ if(openSh){close();return true;} toApp(); return true; };
   document.addEventListener('keydown',function(e){
@@ -364,17 +364,20 @@ input[type=range]{width:100%;accent-color:var(--emerald)}
   /* ---- tasbih ---- */
   var count=0;
   var TG=[0,3,7,11,33,100];
+  function vib(p){
+    if(appS().vibrate===false)return;
+    try{ if(window.AndroidBridge&&AndroidBridge.vibrate)AndroidBridge.vibrate(JSON.stringify(Array.isArray(p)?p:[p])); else if(navigator.vibrate)navigator.vibrate(p); }catch(e){}
+  }
   function drawTas(){
-    $('#cnt').textContent=count; $('#tgtTxt').textContent=S.tgt?' / '+S.tgt:'';
-    $('#done').textContent=(S.tgt&&count>=S.tgt)?'Hitungan tercapai':'';
-    $('#chips').innerHTML=TG.map(function(t){return '<button type="button" data-t="'+t+'" aria-pressed="'+(t===S.tgt)+'">'+(t?t+'×':'Bebas')+'</button>'}).join('');
+    $('#cnt').textContent=count; $('#tgtTxt').textContent=S.tgt?'dari '+S.tgt:'';
+    $('#tgtLbl').textContent=S.tgt?S.tgt+'×':'∞';
   }
   $('#tap').addEventListener('click',function(){
     count++; drawTas();
-    if(S.tgt&&count===S.tgt){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
+    vib(S.tgt&&count===S.tgt?[60,60,120]:10);
   });
-  $('#reset').addEventListener('click',function(){count=0;drawTas();});
-  $('#chips').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; S.tgt=+b.dataset.t; count=0; save(); drawTas();});
+  $('#reset').addEventListener('click',function(){count=0;drawTas();vib(20);});
+  $('#tgtBtn').addEventListener('click',function(){S.tgt=TG[(TG.indexOf(S.tgt)+1)%TG.length]||0;count=0;save();drawTas();});
 
   /* ---- routing ---- */
   function route(){
