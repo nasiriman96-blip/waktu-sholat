@@ -8,46 +8,46 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Zikir Sholat">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#F3ECDD" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B1812" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#E8F0ED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E2A2A" media="(prefers-color-scheme: dark)">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tahlil dan Maulid</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: emerald-and-gold prayer book. Home = two kitab covers; reader = one long scroll of numbered bahagian, Arabic page above its Malay translation. */
 :root{
-  --bg:#F3ECDD; --pa:rgba(255,252,246,.92); --pb:rgba(255,250,241,.78); --panel:rgba(150,120,60,.07); --panel2:rgba(150,120,60,.11); --line:rgba(168,137,74,.24);
-  --fg:#26382E; --muted:#7B7E69; --emerald:#3F6D57; --accent-ink:#FBF6EA; --accent-soft:rgba(63,109,87,.12); --accent-glow:rgba(63,109,87,.28); --gold:#B8924A;
+  --bg:#E8F0ED; --pa:#FFFFFF; --pb:#F6FAF8; --panel:rgba(23,84,72,.06); --panel2:rgba(23,84,72,.1); --line:rgba(23,84,72,.13);
+  --fg:#15332D; --muted:#5E7B74; --emerald:#1F8466; --accent-ink:#FFFFFF; --accent-soft:rgba(31,132,102,.12); --accent-glow:rgba(31,132,102,.3); --gold:#D4861A;
   --track:rgba(150,120,60,.14); --ring:rgba(150,120,60,.32); --hl:rgba(255,255,255,.9); --shadow:rgba(120,90,40,.14);
   --navbg:rgba(255,252,246,.94); --navshadow:rgba(120,90,40,.2); --toastbg:rgba(255,252,246,.97);
   --glow1:#EBD7A8; --glow2:#D8E6D2; --glow3:#F0E0BA; --glow-op:.75; --zg1:rgba(214,190,130,.45); --zg2:rgba(176,208,184,.5); --danger:#B0422F;
   color-scheme:light;
-  --panel:rgba(255,252,246,.92); --sheetbg:#FBF6EA; --ink:#26382E; --text:#26382E; --emerald-deep:#2F5A47; --gold-soft:#B8924A;
+  --panel:#FFFFFF; --sheetbg:#FFFFFF; --ink:#15332D; --text:#15332D; --emerald-deep:#17413E; --gold-soft:#D4861A;
   --shadow:rgba(120,90,40,.14) 0 8px 28px;
-  --display:"Cormorant Garamond","Lora",Georgia,serif; --body:"Lora",Georgia,serif; --ui:"Lora",Georgia,serif;
+  --display:"Poppins",system-ui,sans-serif; --body:"Poppins",system-ui,sans-serif; --ui:"Poppins",system-ui,sans-serif;
   --fs:19px;--afs:32px;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-  --bg:#0B1812; --pa:rgba(255,255,255,.06); --pb:rgba(255,255,255,.025); --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.075); --line:rgba(214,186,120,.2);
-  --fg:#F1EBDB; --muted:#A3AD9B; --emerald:#D8BC7B; --accent-ink:#1B2A20; --accent-soft:rgba(216,188,123,.14); --accent-glow:rgba(216,188,123,.25); --gold:#D8BC7B;
-  --track:rgba(255,255,255,.1); --ring:rgba(216,188,123,.3); --hl:rgba(255,255,255,.06); --shadow:rgba(0,0,0,.3);
+  --bg:#0E2A2A; --pa:rgba(255,255,255,.06); --pb:rgba(255,255,255,.025); --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.075); --line:rgba(255,255,255,.1);
+  --fg:#F1F7F4; --muted:#95B3AC; --emerald:#36B58C; --accent-ink:#04261D; --accent-soft:rgba(54,181,140,.16); --accent-glow:rgba(54,181,140,.3); --gold:#F4B04A;
+  --track:rgba(255,255,255,.1); --ring:rgba(255,255,255,.3); --hl:rgba(255,255,255,.06); --shadow:rgba(0,0,0,.3);
   --navbg:rgba(17,34,26,.88); --navshadow:rgba(0,0,0,.5); --toastbg:rgba(22,40,31,.95);
-  --glow1:#2F5A47; --glow2:#24473A; --glow3:#1E3D31; --glow-op:.6; --zg1:rgba(47,90,71,.55); --zg2:rgba(30,61,49,.5); --danger:#FF9D8F;
+  --glow1:#17413E; --glow2:#1C4744; --glow3:#1E3D31; --glow-op:.6; --zg1:rgba(47,90,71,.55); --zg2:rgba(30,61,49,.5); --danger:#FF9D8F;
   color-scheme:dark;
-    --panel:rgba(255,255,255,.06); --sheetbg:#12241B; --ink:#F1EBDB; --text:#F1EBDB; --emerald-deep:#24473A; --gold-soft:#D8BC7B; --shadow:rgba(0,0,0,.3) 0 8px 28px;
+    --panel:rgba(255,255,255,.06); --sheetbg:#12302F; --ink:#F1F7F4; --text:#F1F7F4; --emerald-deep:#1C4744; --gold-soft:#F4B04A; --shadow:rgba(0,0,0,.3) 0 8px 28px;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0B1812; --pa:rgba(255,255,255,.06); --pb:rgba(255,255,255,.025); --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.075); --line:rgba(214,186,120,.2);
-  --fg:#F1EBDB; --muted:#A3AD9B; --emerald:#D8BC7B; --accent-ink:#1B2A20; --accent-soft:rgba(216,188,123,.14); --accent-glow:rgba(216,188,123,.25); --gold:#D8BC7B;
-  --track:rgba(255,255,255,.1); --ring:rgba(216,188,123,.3); --hl:rgba(255,255,255,.06); --shadow:rgba(0,0,0,.3);
+  --bg:#0E2A2A; --pa:rgba(255,255,255,.06); --pb:rgba(255,255,255,.025); --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.075); --line:rgba(255,255,255,.1);
+  --fg:#F1F7F4; --muted:#95B3AC; --emerald:#36B58C; --accent-ink:#04261D; --accent-soft:rgba(54,181,140,.16); --accent-glow:rgba(54,181,140,.3); --gold:#F4B04A;
+  --track:rgba(255,255,255,.1); --ring:rgba(255,255,255,.3); --hl:rgba(255,255,255,.06); --shadow:rgba(0,0,0,.3);
   --navbg:rgba(17,34,26,.88); --navshadow:rgba(0,0,0,.5); --toastbg:rgba(22,40,31,.95);
-  --glow1:#2F5A47; --glow2:#24473A; --glow3:#1E3D31; --glow-op:.6; --zg1:rgba(47,90,71,.55); --zg2:rgba(30,61,49,.5); --danger:#FF9D8F;
+  --glow1:#17413E; --glow2:#1C4744; --glow3:#1E3D31; --glow-op:.6; --zg1:rgba(47,90,71,.55); --zg2:rgba(30,61,49,.5); --danger:#FF9D8F;
   color-scheme:dark;
-  --panel:rgba(255,255,255,.06); --sheetbg:#12241B; --ink:#F1EBDB; --text:#F1EBDB; --emerald-deep:#24473A; --gold-soft:#D8BC7B; --shadow:rgba(0,0,0,.3) 0 8px 28px;
+  --panel:rgba(255,255,255,.06); --sheetbg:#12302F; --ink:#F1F7F4; --text:#F1F7F4; --emerald-deep:#1C4744; --gold-soft:#F4B04A; --shadow:rgba(0,0,0,.3) 0 8px 28px;
 }
 #glow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--bg)}
 #glow i{position:absolute;border-radius:50%;filter:blur(70px);opacity:var(--glow-op)}
